@@ -1,0 +1,4 @@
+---
+- include: sysstat.yml
+  tags:
+    - sysstat

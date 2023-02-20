@@ -1,0 +1,20 @@
+---
+### Installation
+- name: be sure sysstat is installed (APT based)
+  apt:
+    pkg: 'sysstat'
+    state: present
+  become: yes
+  when: ansible_pkg_mgr == 'apt'
+  tags:
+    - install
+
+### Configuration
+- name: Be sure sysstat is configured
+  template: src=sysstat.j2 dest=/etc/default/sysstat
+  become: yes
+  when: ansible_pkg_mgr == 'apt'
+  notify:
+    - restart sysstat
+  tags:
+    - conf
