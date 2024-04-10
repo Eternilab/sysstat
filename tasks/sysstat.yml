@@ -1,20 +1,23 @@
 ---
 ### Installation
-- name: be sure sysstat is installed (APT based)
-  apt:
+- name: "Be sure sysstat is installed (APT based)"
+  ansible.builtin.service.apt:
     pkg: 'sysstat'
     state: present
-  become: yes
+  become: true
   when: ansible_pkg_mgr == 'apt'
   tags:
     - install
 
 ### Configuration
-- name: Be sure sysstat is configured
-  template: src=sysstat.j2 dest=/etc/default/sysstat
-  become: yes
+- name: "Be sure sysstat is configured"
+  ansible.builtin.service.template:
+    src: sysstat.j2
+    dest: /etc/default/sysstat
+  become: true
   when: ansible_pkg_mgr == 'apt'
+  ignore_errors: "{{ ansible_check_mode }}"
   notify:
-    - restart sysstat
+    - "Restart sysstat"
   tags:
     - conf
