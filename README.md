@@ -7,12 +7,6 @@ title: sysstat ansible role
 
 Ce rôle est sous licence XXX
 
-## Avant propos
-
-Ce rôle est conforme au document [...] de l'ANSSI, uniquement si vous utilisez les valeurs par défauts du rôle.
-
-Ce rôle ne garanti pas la conformité en cas de modification de ces valeurs, bien que d'autres valeurs puissent être conformes.
-
 ## Description
 
 Ce rôle installe et configure _sysstat_
