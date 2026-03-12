@@ -1,3 +1,8 @@
+<!--
+Copyright (C) 2024 Eternilab <support@eternilab.com>
+
+SPDX-License-Identifier: MIT
+-->
 ---
 title: sysstat ansible role
 ---
@@ -5,7 +10,7 @@ title: sysstat ansible role
 
 ## Licence
 
-Ce rôle est sous licence XXX
+Ce rôle est sous licence MIT
 
 ## Description
 
